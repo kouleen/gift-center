@@ -17,15 +17,38 @@ import (
 )
 
 func QueryHeaderPage(ctx context.Context, req *gift.GiftHeaderRequest) (resp *gift.GiftHeaderPageResponse, err error) {
-	return
+	list, total, err := repository.QueryHeaderPage(ctx, req)
+	if err != nil {
+		return
+	}
+	respList := make([]*gift.GiftHeaderResponse, len(list))
+	for index, item := range list {
+		respList[index] = item.ConvertResp()
+	}
+	return &gift.GiftHeaderPageResponse{
+		Total:   total,
+		Records: respList,
+	}, err
 }
 
 func QueryHeaderList(ctx context.Context, req *gift.GiftHeaderRequest) (resp []*gift.GiftHeaderResponse, err error) {
-	return
+	list, err := repository.QueryHeaderList(ctx, req)
+	if err != nil {
+		return
+	}
+	respList := make([]*gift.GiftHeaderResponse, len(list))
+	for index, item := range list {
+		respList[index] = item.ConvertResp()
+	}
+	return respList, nil
 }
 
 func QueryHeader(ctx context.Context, req *gift.GiftHeaderRequest) (resp *gift.GiftHeaderResponse, err error) {
-	return
+	item, err := repository.QueryHeaderById(ctx, req.GetId())
+	if err != nil {
+		return
+	}
+	return item.ConvertResp(), err
 }
 
 func CreateHeader(ctx context.Context, req *gift.GiftHeaderRequest) (resp bool, err error) {
@@ -100,7 +123,8 @@ func UpdateHeader(ctx context.Context, req *gift.GiftHeaderRequest) (resp bool, 
 	item.GiftImage = req.GetGiftImage()
 	item.Price = req.GetPrice()
 	item.Sort = req.Sort
-	item.WorkflowStatus = req.WorkflowStatus
+	workflowStatus := int8(0)
+	item.WorkflowStatus = &workflowStatus
 	item.FlowNo = req.GetFlowNo()
 	item.Status = req.Status
 	item.Remark = req.GetRemark()

@@ -24,7 +24,7 @@ func QueryCategoryPage(ctx context.Context, req *gift.GiftCategoryRequest) (resp
 	if err = query.Count(&total).Error; err != nil || total == 0 {
 		return
 	}
-	query = query.Order("create_time desc,id desc")
+	query = query.Order("create_time desc,id desc,sort")
 	i := (req.GetCurrent() - 1) * req.GetSize()
 	if err = query.Offset(int(i)).Limit(int(req.GetSize())).Find(&resp).Error; err != nil {
 		return
@@ -34,6 +34,12 @@ func QueryCategoryPage(ctx context.Context, req *gift.GiftCategoryRequest) (resp
 
 func getGiftCategoryQuery(ctx context.Context, req *gift.GiftCategoryRequest) *gorm.DB {
 	query := mysql.GetReadMysqlDDB().WithContext(ctx).Model(&modle.GiftCategory{}).Where("is_delete = ?", 0)
+	if len(req.GetIdList()) > 0 {
+		query = query.Where("id in (?)", req.GetIdList())
+	}
+	if req.ParentId != nil {
+		query = query.Where("parent_id = ?", req.ParentId)
+	}
 	if req.Status != nil {
 		query = query.Where("status = ?", req.Status)
 	}
@@ -54,7 +60,7 @@ func QueryCategoryList(ctx context.Context, req *gift.GiftCategoryRequest) (resp
 			query = query.Where("create_time between ? and ?", startUTC, endUTC)
 		}
 	}
-	query = query.Order("create_time desc")
+	query = query.Order("create_time desc,sort")
 	if err = query.Find(&resp).Error; err != nil {
 		return
 	}
@@ -73,7 +79,7 @@ func CreateCategory(ctx context.Context, entity *modle.GiftCategory) (err error)
 }
 
 func UpdateCategory(ctx context.Context, entity *modle.GiftCategory) (err error) {
-	return mysql.GetWriteMysqlDDB().WithContext(ctx).Save(entity).Error
+	return mysql.GetWriteMysqlDDB().WithContext(ctx).Where("id = ?", entity.ID).Save(entity).Error
 }
 
 func BatchDeleteCategory(ctx context.Context, idList []int64) (err error) {

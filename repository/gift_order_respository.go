@@ -82,7 +82,7 @@ func CreateOrder(ctx context.Context, entity *modle.GiftOrder) (err error) {
 }
 
 func UpdateOrder(ctx context.Context, entity *modle.GiftOrder) (err error) {
-	return mysql.GetWriteMysqlDDB().WithContext(ctx).Model(&modle.GiftOrder{}).Save(entity).Error
+	return mysql.GetWriteMysqlDDB().WithContext(ctx).Model(&modle.GiftOrder{}).Where("id = ?", entity.ID).Save(entity).Error
 }
 
 func BatchDeleteOrder(ctx context.Context, idList []int64) (err error) {

@@ -76,7 +76,7 @@ func CreateEffect(ctx context.Context, entity *modle.GiftEffect) (err error) {
 }
 
 func UpdateEffect(ctx context.Context, entity *modle.GiftEffect) (err error) {
-	return mysql.GetReadMysqlDDB().WithContext(ctx).Model(entity).Save(entity).Error
+	return mysql.GetReadMysqlDDB().WithContext(ctx).Where("id = ?", entity.ID).Model(entity).Save(entity).Error
 }
 
 func BatchDeleteEffect(ctx context.Context, idList []int64) (err error) {

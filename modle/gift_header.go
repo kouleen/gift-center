@@ -16,7 +16,7 @@ const (
 
 type GiftHeader struct {
 	ID             int64      `json:"id,string" gorm:"column:id;primary_key;not null"`
-	GiftName       string     `json:"giftName" gorm:"column:guild_name;not null"`
+	GiftName       string     `json:"giftName" gorm:"column:gift_name;not null"`
 	CategoryId     int64      `json:"categoryId,string" gorm:"column:category_id;not null;default:0"`
 	GiftIcon       string     `json:"giftIcon" gorm:"column:gift_icon;not null;default:''"`
 	GiftImage      string     `json:"giftImage" gorm:"column:gift_image;not null;default:''"`

@@ -73,7 +73,7 @@ func CreateStock(ctx context.Context, entity *modle.GiftStock) (err error) {
 }
 
 func UpdateStock(ctx context.Context, entity *modle.GiftStock) (err error) {
-	return mysql.GetWriteMysqlDDB().WithContext(ctx).Model(&modle.GiftStock{}).Save(entity).Error
+	return mysql.GetWriteMysqlDDB().WithContext(ctx).Model(&modle.GiftStock{}).Where("id = ?", entity.ID).Save(entity).Error
 }
 
 func BatchDeleteStock(ctx context.Context, idList []int64) (err error) {

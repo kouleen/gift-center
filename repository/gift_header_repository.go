@@ -40,6 +40,9 @@ func getGiftHeaderQuery(ctx context.Context, req *gift.GiftHeaderRequest) *gorm.
 	if req.Status != nil {
 		query = query.Where("status = ?", req.GetStatus())
 	}
+	if req.WorkflowStatus != nil {
+		query = query.Where("workflow_status = ?", req.GetWorkflowStatus())
+	}
 	if req.GetFlowNo() != "" {
 		query = query.Where("flow_no like ?", req.GetFlowNo()+"%")
 	}
@@ -86,7 +89,7 @@ func CreateHeader(ctx context.Context, entity *modle.GiftHeader) (err error) {
 }
 
 func UpdateHeader(ctx context.Context, entity *modle.GiftHeader) (err error) {
-	return mysql.GetWriteMysqlDDB().WithContext(ctx).Model(&modle.GiftHeader{}).Save(entity).Error
+	return mysql.GetWriteMysqlDDB().WithContext(ctx).Where("id = ?", entity.ID).Model(&modle.GiftHeader{}).Save(entity).Error
 }
 
 func BatchDeleteHeader(ctx context.Context, idList []int64) (err error) {
