@@ -73,7 +73,7 @@ func UpdateStock(ctx context.Context, req *gift.GiftStockRequest) (resp bool, er
 	if err != nil {
 		return
 	}
-	item.GiftId = req.GetId()
+	item.GiftId = req.GetGiftId()
 	item.Unlimited = req.Unlimited
 	item.TotalStock = req.GetTotalStock()
 	item.RemainStock = req.GetRemainStock()

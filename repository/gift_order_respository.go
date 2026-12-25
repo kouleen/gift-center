@@ -43,11 +43,14 @@ func getGiftOrderQuery(ctx context.Context, req *gift.GiftOrderRequest) *gorm.DB
 	if req.ReceiverId != nil {
 		query = query.Where("receiver_id = ?", req.GetReceiverId())
 	}
+	if req.RoomId != nil {
+		query = query.Where("room_id = ?", req.GetRoomId())
+	}
 	if req.GetOrderNo() != "" {
 		query = query.Where("order_no like ?", req.GetOrderNo()+"%")
 	}
 	if req.GetGiftName() != "" {
-		query = query.Where("gift_name like ?", req.GetGiftName()+"%")
+		query = query.Where("gift_name like ?", "%"+req.GetGiftName()+"%")
 	}
 	return query
 }

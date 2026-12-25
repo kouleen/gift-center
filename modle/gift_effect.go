@@ -38,6 +38,7 @@ func (p *GiftEffect) ConvertResp() *gift.GiftEffectResponse {
 		ComboEnabled: p.ComboEnabled,
 		ComboMax:     p.ComboMax,
 		Priority:     p.Priority,
+		Status:       p.Status,
 		Remark:       p.Remark,
 		IsDelete:     p.IsDelete,
 		CreatedBy:    p.CreatedBy,

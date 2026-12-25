@@ -40,6 +40,9 @@ func getGiftStockQuery(ctx context.Context, req *gift.GiftStockRequest) *gorm.DB
 	if req.Unlimited != nil {
 		query = query.Where("unlimited = ?", req.GetUnlimited())
 	}
+	if req.GetRemark() != "" {
+		query = query.Where("remark like ?", "%"+req.GetRemark()+"%")
+	}
 	return query
 }
 

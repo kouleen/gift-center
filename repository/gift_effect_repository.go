@@ -40,6 +40,9 @@ func getGiftEffectQuery(ctx context.Context, req *gift.GiftEffectRequest) *gorm.
 	if req.EffectType != nil {
 		query = query.Where("effect_type = ?", req.GetEffectType())
 	}
+	if req.ComboEnabled != nil {
+		query = query.Where("combo_enabled = ?", req.GetComboEnabled())
+	}
 	if req.Status != nil {
 		query = query.Where("status = ?", req.GetStatus())
 	}

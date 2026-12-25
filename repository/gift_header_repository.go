@@ -34,6 +34,9 @@ func QueryHeaderPage(ctx context.Context, req *gift.GiftHeaderRequest) (resp []*
 
 func getGiftHeaderQuery(ctx context.Context, req *gift.GiftHeaderRequest) *gorm.DB {
 	query := mysql.GetReadMysqlDDB().WithContext(ctx).Model(&modle.GiftHeader{}).Where("is_delete = ?", 0)
+	if len(req.GetIdList()) > 0 {
+		query = query.Where("id in (?)", req.GetIdList())
+	}
 	if req.CategoryId != nil {
 		query = query.Where("category_id = ?", req.GetCategoryId())
 	}
