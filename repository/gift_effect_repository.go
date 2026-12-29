@@ -75,11 +75,11 @@ func QueryEffectById(ctx context.Context, id int64) (resp *modle.GiftEffect, err
 }
 
 func CreateEffect(ctx context.Context, entity *modle.GiftEffect) (err error) {
-	return mysql.GetReadMysqlDDB().WithContext(ctx).Model(entity).Create(entity).Error
+	return mysql.GetWriteMysqlDDB().WithContext(ctx).Model(entity).Create(entity).Error
 }
 
 func UpdateEffect(ctx context.Context, entity *modle.GiftEffect) (err error) {
-	return mysql.GetReadMysqlDDB().WithContext(ctx).Where("id = ?", entity.ID).Model(entity).Save(entity).Error
+	return mysql.GetWriteMysqlDDB().WithContext(ctx).Where("id = ?", entity.ID).Model(entity).Save(entity).Error
 }
 
 func BatchDeleteEffect(ctx context.Context, idList []int64) (err error) {
