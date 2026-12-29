@@ -34,6 +34,11 @@ func (s *GiftServiceImpl) CommitGiftHeader(ctx context.Context, req *gift.GiftHe
 	return handle.CommitHeader(ctx, req)
 }
 
+// UpdateGiftHeaderStatus implements the GiftServiceImpl interface.
+func (s *GiftServiceImpl) UpdateGiftHeaderStatus(ctx context.Context, req *gift.GiftHeaderRequest) (resp bool, err error) {
+	return handle.UpdateHeaderStatus(ctx, req)
+}
+
 // UpdateGiftHeader implements the GiftServiceImpl interface.
 func (s *GiftServiceImpl) UpdateGiftHeader(ctx context.Context, req *gift.GiftHeaderRequest) (resp bool, err error) {
 	return handle.UpdateHeader(ctx, req)

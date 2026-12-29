@@ -136,7 +136,32 @@ func UpdateHeader(ctx context.Context, req *gift.GiftHeaderRequest) (resp bool, 
 	return true, nil
 }
 
+func UpdateHeaderStatus(ctx context.Context, req *gift.GiftHeaderRequest) (resp bool, err error) {
+	now := time.Now()
+	item, err := repository.QueryHeaderById(ctx, req.GetId())
+	if err != nil {
+		return
+	}
+	item.Status = req.Status
+	item.UpdatedBy = ctxutil.GetUserId(ctx)
+	item.UpdateTime = &now
+	if err = repository.UpdateHeader(ctx, item); err != nil {
+		return false, err
+	}
+	return true, nil
+}
+
 func DeleteHeader(ctx context.Context, req *gift.GiftHeaderRequest) (resp bool, err error) {
+	itemList, err := repository.QueryHeaderByIdList(ctx, req.GetIdList())
+	if len(itemList) == 0 {
+		return false, nil
+	}
+	for _, item := range itemList {
+		status := item.Status
+		if *status == int8(1) || *status == int8(2) {
+			return false, errors.New("gift del error")
+		}
+	}
 	if err = repository.BatchDeleteHeader(ctx, req.GetIdList()); err != nil {
 		return false, err
 	}

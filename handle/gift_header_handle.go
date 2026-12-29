@@ -31,6 +31,10 @@ func UpdateHeader(ctx context.Context, req *gift.GiftHeaderRequest) (resp bool, 
 	return service.UpdateHeader(ctx, req)
 }
 
+func UpdateHeaderStatus(ctx context.Context, req *gift.GiftHeaderRequest) (resp bool, err error) {
+	return service.UpdateHeaderStatus(ctx, req)
+}
+
 func DeleteHeader(ctx context.Context, req *gift.GiftHeaderRequest) (resp bool, err error) {
 	return service.DeleteHeader(ctx, req)
 }

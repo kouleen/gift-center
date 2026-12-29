@@ -80,6 +80,16 @@ func QueryHeaderById(ctx context.Context, id int64) (resp *modle.GiftHeader, err
 	return
 }
 
+func QueryHeaderByIdList(ctx context.Context, idList []int64) (resp []*modle.GiftHeader, err error) {
+	if len(idList) == 0 {
+		return
+	}
+	if err = mysql.GetReadMysqlDDB().WithContext(ctx).Model(&modle.GiftHeader{}).Where("id in (?)", idList).Find(&resp).Error; err != nil {
+		return nil, err
+	}
+	return
+}
+
 func QueryHeaderByFlowNo(ctx context.Context, flowNo string) (resp *modle.GiftHeader, err error) {
 	if err = mysql.GetReadMysqlDDB().WithContext(ctx).Model(&modle.GiftHeader{}).Where("flow_no = ?", flowNo).Take(&resp).Error; err != nil {
 		return nil, err
