@@ -7,8 +7,8 @@ require (
 	github.com/bytedance/gopkg v0.1.4
 	github.com/cloudwego/kitex v0.16.4
 	github.com/google/uuid v1.6.0
-	github.com/kouleen/common v0.0.123
-	github.com/kouleen/idl v0.0.101
+	github.com/kouleen/common v0.0.127
+	github.com/kouleen/idl v0.0.104
 	gorm.io/gorm v1.31.2
 )
 
