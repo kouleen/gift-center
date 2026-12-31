@@ -12,5 +12,5 @@ import (
 func main() {
 	bootstrap.Run(rpc.GIFT_RPC_SERVER, func(option ...server.Option) server.Server {
 		return giftservice.NewServer(new(GiftServiceImpl), option...)
-	}, bootstrap.WithServerMiddleware(middleware.RpcServerMiddleware))
+	}, bootstrap.WithServerMiddleware(middleware.RpcServerMiddleware, middleware.TxServerMiddleware))
 }
